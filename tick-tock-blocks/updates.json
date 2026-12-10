@@ -1,20 +1,20 @@
 {
-  "version": "1.0.40",
+  "version": "1.0.44",
   "notes": {
     "en": [
+      "🎉 Launch Celebration, Dec 13–19: sign in and claim a free gift every day!",
       "🪟 New power: Glass! Glass tiles shatter the moment you place them",
-      "🗺 Adventure now introduces the powers one by one in the early levels, with a quick demo you get to try",
+      "🎓 New Power Training in Adventure: a quick, free lesson for each power, unlocked as you go",
       "👥 Find friends by their name, not just their code",
       "🏆 New Classic weekly ranking (Monday to Sunday)",
-      "💡 New players get a tip to check the powers before their first game",
       "🛠 Fixes and improvements"
     ],
     "fil": [
+      "🎉 Pagdiriwang ng Paglulunsad, Dis 13–19: mag-sign in at kunin ang libreng regalo araw-araw!",
       "🪟 Bagong power: Salamin! Nababasag ang salaming tile sa sandaling ilagay mo",
-      "🗺 Isa-isa nang ipinapakilala ng Adventure ang mga power sa mga unang level, may maikling demo na masusubukan mo",
+      "🎓 Bagong Power Training sa Adventure: mabilis at libreng lesson para sa bawat power, nabubuksan habang umuusad ka",
       "👥 Hanapin ang kaibigan gamit ang pangalan nila, hindi lang code",
       "🏆 Bagong lingguhang ranking sa Classic (Lunes hanggang Linggo)",
-      "💡 May paalala ang mga bagong player na silipin ang mga power bago ang unang laro",
       "🛠 Mga ayos at pagpapabuti"
     ]
   }
