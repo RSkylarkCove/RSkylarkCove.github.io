@@ -1,23 +1,21 @@
 {
-  "version": "1.0.37",
+  "version": "1.0.40",
   "notes": {
     "en": [
-      "♾️ New Timeless mode: no clock, take your time on every tile. You can also remove all powers before you start. Your best shows on your profile.",
-      "⛓️ New power: Chains (no Rotate or Flip for 10 seconds)",
-      "🧪 New power: Acid (a 3×2 patch of blocks melts away)",
-      "🏎️ New Racing and 🍩 Sweets board themes with their own music",
-      "🏅 57 new achievements",
-      "🗺 Adventure fix: powers can no longer ruin stars and other goals",
-      "📰 This What's New window now appears after every update"
+      "🪟 New power: Glass! Glass tiles shatter the moment you place them",
+      "🗺 Adventure now introduces the powers one by one in the early levels, with a quick demo you get to try",
+      "👥 Find friends by their name, not just their code",
+      "🏆 New Classic weekly ranking (Monday to Sunday)",
+      "💡 New players get a tip to check the powers before their first game",
+      "🛠 Fixes and improvements"
     ],
     "fil": [
-      "♾️ Bagong Timeless mode: walang orasan, dahan-dahan sa bawat tile. Puwede mo ring alisin lahat ng power bago magsimula. Makikita ang best mo sa profile.",
-      "⛓️ Bagong power: Kadena (bawal Ikutin o Baligtarin nang 10 segundo)",
-      "🧪 Bagong power: Asido (natutunaw ang 3×2 na bahagi ng mga block)",
-      "🏎️ Bagong Karera at 🍩 Matatamis na board theme, may sariling music",
-      "🏅 57 bagong achievement",
-      "🗺 Ayos sa Adventure: hindi na masisira ng power ang mga star at ibang layunin",
-      "📰 Lalabas na ang What's New na window pagkatapos ng bawat update"
+      "🪟 Bagong power: Salamin! Nababasag ang salaming tile sa sandaling ilagay mo",
+      "🗺 Isa-isa nang ipinapakilala ng Adventure ang mga power sa mga unang level, may maikling demo na masusubukan mo",
+      "👥 Hanapin ang kaibigan gamit ang pangalan nila, hindi lang code",
+      "🏆 Bagong lingguhang ranking sa Classic (Lunes hanggang Linggo)",
+      "💡 May paalala ang mga bagong player na silipin ang mga power bago ang unang laro",
+      "🛠 Mga ayos at pagpapabuti"
     ]
   }
 }
