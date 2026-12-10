@@ -1,0 +1,33 @@
+{
+  "_note": "Tick Tock Blocks events. Dates are Philippine days (start and end included). Players who are signed in claim 'daily' once per day while the event runs. Add more events to the list; the first one running today is shown.",
+  "events": [
+    {
+      "id": "launch2026",
+      "start": "2026-12-13",
+      "end": "2026-12-19",
+      "icon": "🎉",
+      "title": {
+        "en": "Launch Celebration",
+        "fil": "Pagdiriwang ng Paglulunsad",
+        "id": "Perayaan Peluncuran",
+        "vi": "Lễ Ra Mắt",
+        "th": "ฉลองเปิดตัว",
+        "ja": "リリース記念祭",
+        "ko": "출시 기념 축제",
+        "zh": "上线庆典",
+        "es": "Celebración de lanzamiento",
+        "pt": "Celebração de lançamento",
+        "fr": "Fête de lancement",
+        "de": "Launch-Feier",
+        "it": "Festa di lancio",
+        "hi": "लॉन्च जश्न",
+        "ar": "احتفال الإطلاق",
+        "ru": "Праздник запуска"
+      },
+      "daily": {
+        "tokens": 3,
+        "noAdsMinutes": 60
+      }
+    }
+  ]
+}
