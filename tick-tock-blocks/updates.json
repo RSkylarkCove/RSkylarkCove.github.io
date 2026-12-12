@@ -1,10 +1,11 @@
 {
-  "version": "1.0.50",
+  "version": "1.0.51",
   "notes": {
     "en": [
       "🎉 Launch Celebration, Dec 13–19: sign in and claim a free gift every day!",
       "🐉 The Dragons theme is reborn: dragon heads, eggs, wings, fireballs and treasure, with epic new music",
       "😄 Bigger, bolder emotes in Versus",
+      "🛠 Fixed: profiles stuck on Loading after picking a frame. You can now take off an avatar too",
       "🖥️ Playing on a computer? See ❓ How to play → Mouse & keyboard",
       "🛠 Power blocks like Slime, Soap and the Gift Box are now clearly visible in every theme",
       "🛠 Fixed a stray tile left on the screen when dragging with two fingers",
@@ -14,6 +15,7 @@
       "🎉 Pagdiriwang ng Paglulunsad, Dis 13–19: mag-sign in at kunin ang libreng regalo araw-araw!",
       "🐉 Bagong-bago ang Dragons theme: ulo ng dragon, itlog, pakpak, bolang apoy at kayamanan, may epic na bagong musika",
       "😄 Mas malaki at mas makulay na emotes sa Versus",
+      "🛠 Naayos: ang profile na naiipit sa Loading matapos pumili ng frame. Puwede na ring tanggalin ang avatar",
       "🖥️ Naglalaro sa computer? Tingnan ang ❓ Paano maglaro → Mouse at keyboard",
       "🛠 Malinaw nang nakikita ang mga power block gaya ng Slime, Soap at Gift Box sa bawat theme",
       "🛠 Naayos ang tile na naiiwan sa screen kapag nag-drag gamit ang dalawang daliri",
