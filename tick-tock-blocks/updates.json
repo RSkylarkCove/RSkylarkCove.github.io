@@ -1,22 +1,22 @@
 {
-  "version": "1.0.49",
+  "version": "1.0.50",
   "notes": {
     "en": [
       "🎉 Launch Celebration, Dec 13–19: sign in and claim a free gift every day!",
-      "🎨 Every theme redesigned, each with its own music and sounds",
-      "😄 Emotes in Versus, plus everyone's final board after a match",
-      "🖥️ Mouse and keyboard support",
-      "🛠 Fixed: power blocks like Slime, Soap and the Gift Box are now clearly visible in every theme",
-      "🛠 Fixed: dragging with two fingers could leave a stray tile on the screen",
+      "🐉 The Dragons theme is reborn: dragon heads, eggs, wings, fireballs and treasure, with epic new music",
+      "😄 Bigger, bolder emotes in Versus",
+      "🖥️ Playing on a computer? See ❓ How to play → Mouse & keyboard",
+      "🛠 Power blocks like Slime, Soap and the Gift Box are now clearly visible in every theme",
+      "🛠 Fixed a stray tile left on the screen when dragging with two fingers",
       "✋ Your tile keeps its theme look while you drag it, and mouse dragging is more precise"
     ],
     "fil": [
       "🎉 Pagdiriwang ng Paglulunsad, Dis 13–19: mag-sign in at kunin ang libreng regalo araw-araw!",
-      "🎨 Bagong disenyo ang lahat ng theme, may sariling musika at tunog ang bawat isa",
-      "😄 Emotes sa Versus, at makikita ang huling board ng lahat pagkatapos ng laban",
-      "🖥️ Puwede na ang mouse at keyboard",
-      "🛠 Naayos: malinaw nang nakikita ang mga power block gaya ng Slime, Soap at Gift Box sa bawat theme",
-      "🛠 Naayos: puwedeng may maiwang tile sa screen kapag nag-drag gamit ang dalawang daliri",
+      "🐉 Bagong-bago ang Dragons theme: ulo ng dragon, itlog, pakpak, bolang apoy at kayamanan, may epic na bagong musika",
+      "😄 Mas malaki at mas makulay na emotes sa Versus",
+      "🖥️ Naglalaro sa computer? Tingnan ang ❓ Paano maglaro → Mouse at keyboard",
+      "🛠 Malinaw nang nakikita ang mga power block gaya ng Slime, Soap at Gift Box sa bawat theme",
+      "🛠 Naayos ang tile na naiiwan sa screen kapag nag-drag gamit ang dalawang daliri",
       "✋ Nananatili ang itsura ng theme sa tile habang dina-drag, at mas eksakto na ang pag-drag gamit ang mouse"
     ]
   }
