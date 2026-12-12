@@ -1,11 +1,12 @@
 {
-  "version": "1.0.46",
+  "version": "1.0.47",
   "notes": {
     "en": [
       "🎉 Launch Celebration, Dec 13–19: sign in and claim a free gift every day!",
       "🎨 Every theme redesigned: the blocks are now fish, flowers, pumpkins, race cars and more, each theme with its own music and sounds",
       "😄 Emotes in Versus: 13 animated emotes, and yes, you can throw a slipper",
       "🧾 After a Versus match, see everyone's final board and add players as friends",
+      "🖥️ Mouse and keyboard support: R rotates, F flips, the mouse wheel turns your tile",
       "🛠 Fixes and improvements"
     ],
     "fil": [
@@ -13,6 +14,7 @@
       "🎨 Bagong disenyo ang lahat ng theme: isda, bulaklak, kalabasa, race car at iba pa na ang mga block, may sariling musika at tunog ang bawat theme",
       "😄 Emotes sa Versus: 13 animated na emote, at oo, puwede kang magbato ng tsinelas",
       "🧾 Pagkatapos ng Versus, makikita ang huling board ng lahat at puwede mo silang i-add bilang kaibigan",
+      "🖥️ Puwede na ang mouse at keyboard: R para i-rotate, F para i-flip, mouse wheel para paikutin ang tile",
       "🛠 Mga ayos at pagpapabuti"
     ]
   }
