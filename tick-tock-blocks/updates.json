@@ -1,13 +1,15 @@
 {
-  "version": "1.0.55",
+  "version": "1.0.57",
   "notes": {
     "en": [
-      "🛠 Behind-the-scenes improvements to keep the game smooth and stable",
-      "🧹 Small text fixes"
+      "🎄 12 Days of Christmas (Dec 21 – Jan 1): sign in and open a free gift every day, with the biggest on Christmas Eve, Christmas Day and New Year’s Day",
+      "🎄 New Christmas theme: free to play during the event, and yours forever when you claim gifts on 3 days",
+      "🛠 Behind-the-scenes improvements and small fixes"
     ],
     "fil": [
-      "🛠 Mga pagpapahusay sa likod ng laro para manatiling maayos at stable",
-      "🧹 Maliliit na pag-aayos sa mga teksto"
+      "🎄 12 Araw ng Pasko (Dis 21 – Ene 1): mag-sign in at magbukas ng libreng regalo araw-araw, pinakamalaki sa Noche Buena, Pasko at Bagong Taon",
+      "🎄 Bagong Christmas theme: libre habang may event, at sa iyo na habambuhay kapag nakakuha ka ng regalo sa 3 araw",
+      "🛠 Mga pagpapahusay at maliliit na pag-aayos"
     ]
   }
 }
