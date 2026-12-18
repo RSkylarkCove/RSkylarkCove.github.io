@@ -28,6 +28,96 @@
         "tokens": 3,
         "noAdsMinutes": 60
       }
+    },
+    {
+      "id": "xmas2026",
+      "start": "2026-12-21",
+      "end": "2027-01-01",
+      "icon": "🎄",
+      "title": {
+        "en": "12 Days of Christmas",
+        "fil": "12 Araw ng Pasko",
+        "id": "12 Hari Natal",
+        "vi": "12 Ngày Giáng Sinh",
+        "th": "12 วันแห่งคริสต์มาส",
+        "ja": "クリスマスの12日間",
+        "ko": "크리스마스 12일",
+        "zh": "圣诞12天",
+        "es": "12 días de Navidad",
+        "pt": "12 dias de Natal",
+        "fr": "Les 12 jours de Noël",
+        "de": "12 Tage Weihnachten",
+        "it": "12 giorni di Natale",
+        "hi": "क्रिसमस के 12 दिन",
+        "ar": "أيام عيد الميلاد الاثنا عشر",
+        "ru": "12 дней Рождества"
+      },
+      "blurb": {
+        "en": "Merry Christmas! 🎄 Open a free gift every day until New Year.",
+        "fil": "Maligayang Pasko! 🎄 Magbukas ng libreng regalo araw-araw hanggang Bagong Taon.",
+        "id": "Selamat Natal! 🎄 Buka hadiah gratis setiap hari sampai Tahun Baru.",
+        "vi": "Giáng Sinh vui vẻ! 🎄 Mở một món quà miễn phí mỗi ngày đến Năm Mới.",
+        "th": "สุขสันต์วันคริสต์มาส! 🎄 เปิดของขวัญฟรีทุกวันจนถึงปีใหม่",
+        "ja": "メリークリスマス！🎄 お正月まで毎日無料ギフトを開けよう。",
+        "ko": "메리 크리스마스! 🎄 새해까지 매일 무료 선물을 열어 보세요.",
+        "zh": "圣诞快乐！🎄 每天打开一份免费礼物，直到新年。",
+        "es": "¡Feliz Navidad! 🎄 Abre un regalo gratis cada día hasta Año Nuevo.",
+        "pt": "Feliz Natal! 🎄 Abra um presente grátis todos os dias até o Ano-Novo.",
+        "fr": "Joyeux Noël ! 🎄 Ouvre un cadeau gratuit chaque jour jusqu’au Nouvel An.",
+        "de": "Frohe Weihnachten! 🎄 Öffne jeden Tag bis Neujahr ein Gratisgeschenk.",
+        "it": "Buon Natale! 🎄 Apri un regalo gratis ogni giorno fino a Capodanno.",
+        "hi": "मेरी क्रिसमस! 🎄 नए साल तक हर दिन एक मुफ़्त तोहफ़ा खोलें।",
+        "ar": "عيد ميلاد مجيد! 🎄 افتح هدية مجانية كل يوم حتى رأس السنة.",
+        "ru": "С Рождеством! 🎄 Открывай бесплатный подарок каждый день до Нового года."
+      },
+      "daily": {
+        "tokens": 1
+      },
+      "days": [
+        {
+          "tokens": 1
+        },
+        {
+          "noAdsMinutes": 30
+        },
+        {
+          "tokens": 2
+        },
+        {
+          "tokens": 2,
+          "noAdsMinutes": 60
+        },
+        {
+          "tokens": 5,
+          "noAdsMinutes": 120
+        },
+        {
+          "tokens": 1
+        },
+        {
+          "noAdsMinutes": 30
+        },
+        {
+          "tokens": 2
+        },
+        {
+          "noAdsMinutes": 60
+        },
+        {
+          "tokens": 2
+        },
+        {
+          "tokens": 1,
+          "noAdsMinutes": 60
+        },
+        {
+          "tokens": 5,
+          "noAdsMinutes": 120
+        }
+      ],
+      "theme": "christmas",
+      "keepThemeAfter": 3,
+      "dateLabels": true
     }
   ]
 }
