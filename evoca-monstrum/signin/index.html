@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <title>Signing in — Evoca Monstrum</title>
+  <link rel="icon" href="../../favicon.png">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header>
+  <img src="../icon.png" alt="Evoca Monstrum app icon">
+  <h1>Evoca Monstrum</h1>
+  <p>Google sign-in</p>
+</header>
+<main>
+  <div class="card" style="text-align:center">
+    <h2 id="title">Signing you in…</h2>
+    <p id="msg">One moment.</p>
+  </div>
+</main>
+<script>
+(function () {
+  var STORE_URL = "https://asia-southeast1-evoca-monstrum.cloudfunctions.net/webLoginStore";
+  var title = document.getElementById("title");
+  var msg = document.getElementById("msg");
+  function show(t, m) { title.textContent = t; msg.textContent = m; }
+  var p = new URLSearchParams((location.hash || "").replace(/^#/, "") || location.search.replace(/^\?/, ""));
+  var token = p.get("id_token"), state = p.get("state"), err = p.get("error");
+  history.replaceState(null, "", location.pathname);   // keep the token out of history
+  if (err) { show("Sign-in cancelled", "Go back to Evoca Monstrum and try again."); return; }
+  if (!token || !state) { show("Nothing to do here", "Start Google sign-in from the game's title screen."); return; }
+  fetch(STORE_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ s: state, id_token: token })
+  }).then(function (r) { return r.json(); }).then(function (d) {
+    if (d && d.ok) show("You're signed in!", "Go back to Evoca Monstrum. It will continue on its own.");
+    else show("Sign-in didn't work", (d && d.message) || "Go back to the game and try again.");
+  }).catch(function () {
+    show("Sign-in didn't work", "Check your internet connection, then go back to the game and try again.");
+  });
+})();
+</script>
+</body>
+</html>
