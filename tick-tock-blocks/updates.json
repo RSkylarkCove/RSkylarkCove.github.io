@@ -1,15 +1,17 @@
 {
-  "version": "1.0.57",
+  "version": "1.0.58",
   "notes": {
     "en": [
-      "🎄 12 Days of Christmas (Dec 21 – Jan 1): sign in and open a free gift every day, with the biggest on Christmas Eve, Christmas Day and New Year’s Day",
-      "🎄 New Christmas theme: free to play during the event, and yours forever when you claim gifts on 3 days",
-      "🛠 Behind-the-scenes improvements and small fixes"
+      "📅 Daily Check-In is easier: play 15 minutes a day instead of 30",
+      "🎁 Thank you gift: today’s check-in counts as done, and streaks lost on Christmas Day are back",
+      "🟦 New Square blocks option in Settings: every theme’s pictures sit on a square tile, so colours are easier to tell apart",
+      "⚡ Smoother animations"
     ],
     "fil": [
-      "🎄 12 Araw ng Pasko (Dis 21 – Ene 1): mag-sign in at magbukas ng libreng regalo araw-araw, pinakamalaki sa Noche Buena, Pasko at Bagong Taon",
-      "🎄 Bagong Christmas theme: libre habang may event, at sa iyo na habambuhay kapag nakakuha ka ng regalo sa 3 araw",
-      "🛠 Mga pagpapahusay at maliliit na pag-aayos"
+      "📅 Mas madali na ang Daily Check-In: 15 minuto na lang bawat araw imbes na 30",
+      "🎁 Regalo bilang pasasalamat: tapos na ang check-in mo ngayon, at bumalik ang mga streak na nawala noong Pasko",
+      "🟦 Bagong Square blocks sa Settings: nasa kuwadradong tile ang mga larawan ng bawat theme, kaya mas madaling makita ang mga kulay",
+      "⚡ Mas makinis na animation"
     ]
   }
 }
