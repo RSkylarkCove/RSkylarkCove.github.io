@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Private page</title>
+  <link rel="icon" href="../../favicon.png">
+  <link rel="stylesheet" href="../../style.css">
+  <style>
+    form, #files { text-align: center }
+    input { font: inherit; padding: 10px 14px; width: 260px; max-width: 100%; box-sizing: border-box; border-radius: 8px; border: 1px solid #8886 }
+    button, .get { font: inherit; font-weight: 700; display: inline-block; margin: 10px 4px; padding: 10px 22px; border: 0; border-radius: 8px; background: #5b3fd6; color: #fff; cursor: pointer; text-decoration: none }
+    button:disabled { opacity: .5 }
+    ol { text-align: left }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Private page</h1>
+</header>
+<main>
+  <div class="card">
+    <form id="lock">
+      <p><label for="word">Password</label></p>
+      <input id="word" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" autofocus>
+      <button id="open">Open</button>
+      <p id="msg" role="status"></p>
+    </form>
+    <div id="files" hidden>
+      <h2 id="title">Evoca Monstrum for Windows</h2>
+      <p id="info"></p>
+      <a id="get" class="get" hidden>Download</a>
+      <ol>
+        <li>Right-click the downloaded file and choose <b>Extract All</b>.</li>
+        <li>Open <b>EvocaMonstrum</b> in the new folder. If Windows shows a blue warning, choose <b>More info</b>, then <b>Run anyway</b>.</li>
+        <li>Sign in with the account you use on your phone. After this, the game updates itself.</li>
+      </ol>
+      <p>Please don't share this page or its password.</p>
+    </div>
+  </div>
+</main>
+<script>
+(function () {
+  // The download address, locked with the password. Made by firebase/tools/pc_release.js lock.
+  var LOCKED = {"rounds":1000000,"salt":"A7OlxqPaBTXJe6Fakb0SnQ==","iv":"KqaMQATCOyhhJFn4","data":"+Svt9TtyHyUq7ZOkKI14A4hZLeUPLrRS9eBQbWSHlFsBCdoN8jA3Pt0RttqR9UeWyICf+2CFzLFvJnqH7q2mXAxCxttmj8HOoDPypNWIP6jLKEluQ7/bRA+8vn43RaiheQZ0LKJ6gz0E49i2VoOCnBmvOCq2YUX8QgkGu06NxPE6WNJd6zhr5V8="};
+  var $ = function (id) { return document.getElementById(id); };
+  var bytes = function (b64) { return Uint8Array.from(atob(b64), function (c) { return c.charCodeAt(0); }); };
+
+  async function unlock(word) {
+    var base = await crypto.subtle.importKey("raw", new TextEncoder().encode(word), "PBKDF2", false, ["deriveKey"]);
+    var key = await crypto.subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: bytes(LOCKED.salt), iterations: LOCKED.rounds },
+      base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+    return new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: bytes(LOCKED.iv) }, key, bytes(LOCKED.data)));
+  }
+
+  $("lock").addEventListener("submit", async function (e) {
+    e.preventDefault();
+    $("open").disabled = true;
+    $("msg").textContent = "Checking...";
+    var store = "";
+    try { store = await unlock($("word").value.trim().toLowerCase()); } catch (err) {}
+    $("open").disabled = false;
+    if (!store) { $("msg").textContent = "That password isn't right."; return; }
+    $("lock").hidden = true;
+    $("files").hidden = false;
+    document.title = "Evoca Monstrum for Windows";
+    $("info").textContent = "Looking for the newest version...";
+    try {
+      var r = await fetch(store + "latest.json?alt=media", { cache: "no-store" });
+      if (r.status === 404 || r.status === 403) { $("info").textContent = "There's no download yet. Please come back later."; return; }
+      if (!r.ok) throw new Error(r.status);
+      var d = await r.json();
+      $("info").textContent = "Version " + d.version + ", " + Math.round(d.zip.size / 1e6) + " MB";
+      $("get").href = store + encodeURIComponent(d.zip.file) + "?alt=media";
+      $("get").hidden = false;
+    } catch (err) {
+      $("info").textContent = "Couldn't reach the download. Check your internet connection and open this page again.";
+    }
+  });
+})();
+</script>
+</body>
+</html>
