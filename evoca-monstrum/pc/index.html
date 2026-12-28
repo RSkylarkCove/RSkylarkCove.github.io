@@ -31,7 +31,8 @@
     <div id="files" hidden>
       <h2 id="title">Evoca Monstrum for Windows</h2>
       <p id="info"></p>
-      <a id="get" class="get" hidden>Download</a>
+      <a id="get" class="get">Download</a>
+      <p id="until"></p>
       <ol>
         <li>Right-click the downloaded file and choose <b>Extract All</b>.</li>
         <li>Open <b>EvocaMonstrum</b> in the new folder. If Windows shows a blue warning, choose <b>More info</b>, then <b>Run anyway</b>.</li>
@@ -43,41 +44,44 @@
 </main>
 <script>
 (function () {
-  // The download address, locked with the password. Made by firebase/tools/pc_release.js lock.
-  var LOCKED = {"rounds":1000000,"salt":"A7OlxqPaBTXJe6Fakb0SnQ==","iv":"KqaMQATCOyhhJFn4","data":"+Svt9TtyHyUq7ZOkKI14A4hZLeUPLrRS9eBQbWSHlFsBCdoN8jA3Pt0RttqR9UeWyICf+2CFzLFvJnqH7q2mXAxCxttmj8HOoDPypNWIP6jLKEluQ7/bRA+8vn43RaiheQZ0LKJ6gz0E49i2VoOCnBmvOCq2YUX8QgkGu06NxPE6WNJd6zhr5V8="};
+  // The server checks the password and gives an address for the file that works for a few hours
+  // (firebase/functions/pcdownload.js in the game's project). Nothing secret is in this page.
+  var SERVER = "https://asia-southeast1-evoca-monstrum.cloudfunctions.net/pcDownload";
   var $ = function (id) { return document.getElementById(id); };
-  var bytes = function (b64) { return Uint8Array.from(atob(b64), function (c) { return c.charCodeAt(0); }); };
 
-  async function unlock(word) {
-    var base = await crypto.subtle.importKey("raw", new TextEncoder().encode(word), "PBKDF2", false, ["deriveKey"]);
-    var key = await crypto.subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: bytes(LOCKED.salt), iterations: LOCKED.rounds },
-      base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
-    return new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: bytes(LOCKED.iv) }, key, bytes(LOCKED.data)));
+  function show(d) {
+    $("lock").hidden = true;
+    $("files").hidden = false;
+    document.title = "Evoca Monstrum for Windows";
+    $("info").textContent = (d.version ? "Version " + d.version + ", " : "") + Math.round(d.size / 1e6) + " MB";
+    $("get").href = d.url;
+    $("until").textContent = "This download works until " +
+      new Date(d.until * 1000).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) + ".";
   }
+
+  // A one-time password is used up now, so the page opened again in this tab still has its link.
+  try {
+    var kept = JSON.parse(sessionStorage.getItem("pc"));
+    if (kept && kept.until > Date.now() / 1000 + 60) show(kept);
+  } catch (err) {}
 
   $("lock").addEventListener("submit", async function (e) {
     e.preventDefault();
     $("open").disabled = true;
     $("msg").textContent = "Checking...";
-    var store = "";
-    try { store = await unlock($("word").value.trim().toLowerCase()); } catch (err) {}
-    $("open").disabled = false;
-    if (!store) { $("msg").textContent = "That password isn't right."; return; }
-    $("lock").hidden = true;
-    $("files").hidden = false;
-    document.title = "Evoca Monstrum for Windows";
-    $("info").textContent = "Looking for the newest version...";
     try {
-      var r = await fetch(store + "latest.json?alt=media", { cache: "no-store" });
-      if (r.status === 404 || r.status === 403) { $("info").textContent = "There's no download yet. Please come back later."; return; }
-      if (!r.ok) throw new Error(r.status);
+      // Sent as plain text, so the browser needs no extra question to the server first.
+      var r = await fetch(SERVER, { method: "POST", body: JSON.stringify({ word: $("word").value }), cache: "no-store" });
       var d = await r.json();
-      $("info").textContent = "Version " + d.version + ", " + Math.round(d.zip.size / 1e6) + " MB";
-      $("get").href = store + encodeURIComponent(d.zip.file) + "?alt=media";
-      $("get").hidden = false;
+      $("msg").textContent = d.ok ? "" : d.message;
+      if (d.ok) {
+        try { sessionStorage.setItem("pc", JSON.stringify(d)); } catch (err) {}
+        show(d);
+      }
     } catch (err) {
-      $("info").textContent = "Couldn't reach the download. Check your internet connection and open this page again.";
+      $("msg").textContent = "Couldn't reach the server. Check your internet connection and try again.";
     }
+    $("open").disabled = false;
   });
 })();
 </script>
