@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Private page</title>
+  <link rel="icon" href="../favicon.png">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    form { max-width: 420px; margin: 24px auto; text-align: center }
+    label { display: block; font-weight: 800; margin-bottom: 8px }
+    input { font: inherit; width: 100%; min-height: 48px; padding: 10px 16px; border-radius: 12px; border: 1px solid #8fa3b5; background: #fff; color: inherit }
+    button { font: inherit; min-height: 48px; margin-top: 14px; border: 0; cursor: pointer }
+    button:disabled { opacity: .55 }
+    #open { padding: 0; max-width: none }
+  </style>
+</head>
+<body>
+<div id="lock">
+  <header>
+    <img src="../assets/img/logo-180.png" alt="">
+    <h1>Private page</h1>
+    <p>For invited testers</p>
+  </header>
+  <main>
+    <form id="form" class="card">
+      <label for="word">Password</label>
+      <input id="word" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" required>
+      <button id="go" class="btn">Open</button>
+      <p id="msg" role="status"></p>
+    </form>
+  </main>
+</div>
+<main id="open" hidden></main>
+<script>
+(function () {
+  // page.json is the page itself, encrypted. The password is the key and is not written anywhere here,
+  // so a wrong one can't open it. A new password means locking the page again.
+  var $ = function (id) { return document.getElementById(id); };
+  var bytes = function (s) { return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); };
+  var box = null;
+
+  async function open(word) {
+    if (!box) {
+      var r = await fetch('page.json', { cache: 'no-cache' });
+      if (!r.ok) throw new Error('load');
+      box = await r.json();
+    }
+    var base = await crypto.subtle.importKey('raw', new TextEncoder().encode(word.trim().toLowerCase()), 'PBKDF2', false, ['deriveKey']);
+    var key = await crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: bytes(box.salt), iterations: box.rounds }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    var plain;
+    try { plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(box.iv) }, key, bytes(box.data)); } catch (e) { return false; }
+    $('open').innerHTML = new TextDecoder().decode(plain);
+    $('lock').hidden = true; $('open').hidden = false;
+    document.title = 'Evoca Monstrum';
+    fetch('version.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (v) {
+      document.querySelector('[data-version]').textContent = v.version;
+    }).catch(function () {});
+    return true;
+  }
+
+  async function attempt(word, typed) {
+    $('go').disabled = true; $('msg').textContent = 'Opening...';
+    try {
+      if (await open(word)) { try { sessionStorage.setItem('evoca', word); } catch (e) {} scrollTo(0, 0); return; }
+      try { sessionStorage.removeItem('evoca'); } catch (e) {}
+      $('msg').textContent = typed ? "That password isn't right." : '';
+    } catch (e) { $('msg').textContent = "Couldn't load the page. Check your internet connection and try again."; }
+    $('go').disabled = false;
+  }
+  $('form').addEventListener('submit', function (e) { e.preventDefault(); attempt($('word').value, true); });
+  // Stays open in this tab until it is closed.
+  var kept = null; try { kept = sessionStorage.getItem('evoca'); } catch (e) {}
+  if (kept) attempt(kept, false); else $('word').focus();
+})();
+</script>
+</body>
+</html>
