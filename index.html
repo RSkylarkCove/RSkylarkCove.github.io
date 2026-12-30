@@ -3,52 +3,142 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RSkylark Cove — cozy games</title>
+  <title>RSkylark Cove | Indie game studio</title>
+  <meta name="description" content="RSkylark Cove is a solo indie studio making games we want to play ourselves: Tick Tock Blocks, NoxPatch and Flap Racers.">
+  <meta name="theme-color" content="#13123a">
+  <meta property="og:title" content="RSkylark Cove">
+  <meta property="og:description" content="We make the games we want to play: Tick Tock Blocks, NoxPatch and Flap Racers.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rskylarkcove.github.io/">
+  <meta property="og:image" content="https://rskylarkcove.github.io/assets/img/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/logo-180.png">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="assets/home.css">
 </head>
 <body>
-<header>
-  <h1>RSkylark Cove</h1>
-  <p>Cozy games</p>
+<nav class="top pad" aria-label="Main">
+  <a class="brand" href="./"><img src="assets/img/logo-180.png" alt=""><span>RSkylark Cove</span></a>
+  <a href="#games">Games</a>
+  <a href="#videos">Videos</a>
+  <a href="#support">Support</a>
+  <a class="yt" href="https://www.youtube.com/@RSkylarkCove" target="_blank" rel="noopener">YouTube</a>
+</nav>
+
+<header class="hero">
+  <div class="in pad">
+    <div>
+      <h1>We make the games we want to play</h1>
+      <p>RSkylark Cove is a small independent studio, run by one developer for now. If a game keeps us coming back for one more round, we finish it and share it with you.</p>
+      <div class="row">
+        <a class="btn" href="#games">See the games</a>
+        <a class="plain" href="https://www.youtube.com/@RSkylarkCove" target="_blank" rel="noopener">Watch on YouTube</a>
+      </div>
+    </div>
+    <img class="bird" src="assets/img/lark.webp" width="800" height="622" alt="The RSkylark Cove logo: a skylark in headphones, singing as it flies">
+  </div>
+  <svg class="waves" viewBox="0 0 1600 84" preserveAspectRatio="none" fill="none" stroke="#3fe0d0" stroke-width="13" aria-hidden="true">
+    <path d="M-20 34C80 34 100 12 200 12s120 44 200 44 120-44 200-44 120 44 200 44 120-44 200-44 120 44 200 44 120-44 200-44 120 44 200 44 120-22 220-22"/>
+    <path d="M-20 60C80 60 100 40 200 40s120 36 200 36 120-36 200-36 120 36 200 36 120-36 200-36 120 36 200 36 120-36 200-36 120 36 200 36 120-16 220-16" transform="translate(-60 0)"/>
+  </svg>
 </header>
-<main>
-  <div class="card" style="display:flex;gap:18px;align-items:center">
-    <img src="noxpatch/icon.png" alt="" width="84" height="84" style="border-radius:20px">
-    <div>
-      <h2 style="margin:0">NoxPatch: Cozy Logic Puzzle</h2>
-      <p style="margin:4px 0">A cozy logic puzzle with Sudoku rules and Minesweeper thrills: place one buddy in every row, column and colored grove — without letting them touch. Thousands of levels, a Daily Puzzle, and Special stitch levels that reveal a picture as you play.</p>
-      <p class="muted" style="margin:0"><a href="noxpatch/privacy/">Privacy Policy</a> · <a href="noxpatch/terms/">Terms of Service</a> · <a href="noxpatch/delete-account/">Delete your account</a></p>
+
+<main id="games">
+  <!-- To add a game: copy one <section class="game"> and give it its own background in assets/home.css. -->
+  <section class="game ttb" id="tick-tock-blocks">
+    <div class="in pad">
+      <div>
+        <div class="name"><img src="tick-tock-blocks/icon.png" alt=""><h2>Tick Tock Blocks</h2></div>
+        <p>A fast block puzzle where every tile has 7 seconds. Clear rows and columns, set off wild powers, and hesitate too long and the clock places the tile for you.</p>
+        <p>Play Classic, take your time in Timeless, work through 5,000+ Adventure levels, or battle friends live in Versus.</p>
+        <div class="row"><a class="btn" href="https://play.google.com/store/apps/details?id=com.rskylarkcove.ticktockblocks" target="_blank" rel="noopener">Get it on Google Play</a></div>
+        <p class="legal"><a href="tick-tock-blocks/privacy/">Privacy Policy</a><a href="tick-tock-blocks/terms/">Terms of Service</a><a href="tick-tock-blocks/delete-account/">Delete your account</a></p>
+      </div>
+      <div class="shots">
+        <img src="assets/img/ttb-2.webp" width="560" height="996" alt="A board hit by an earthquake and mud, two of the 20+ powers" loading="lazy">
+        <img src="assets/img/ttb-4.webp" width="560" height="996" alt="An Adventure level with stars, ice and wolves" loading="lazy">
+      </div>
     </div>
-  </div>
-  <div class="card" style="display:flex;gap:18px;align-items:center">
-    <img src="tick-tock-blocks/icon.png" alt="" width="84" height="84" style="border-radius:20px">
-    <div>
-      <h2 style="margin:0">Tick Tock Blocks</h2>
-      <p style="margin:4px 0">A fast block puzzle where every tile has 7 seconds. Clear rows and columns, earn bombs, race the clock in Rush, and battle friends live in Versus with Ice and Blackout powers.</p>
-      <p class="muted" style="margin:0"><a href="tick-tock-blocks/privacy/">Privacy Policy</a> · <a href="tick-tock-blocks/terms/">Terms of Service</a> · <a href="tick-tock-blocks/delete-account/">Delete your account</a></p>
+  </section>
+
+  <section class="game nox" id="noxpatch">
+    <div class="in pad">
+      <div>
+        <div class="name"><img src="noxpatch/icon.png" alt=""><h2>NoxPatch</h2></div>
+        <p>A logic puzzle with Sudoku rules and Minesweeper thrills: place one buddy in every row, column and colored grove, without letting them touch.</p>
+        <p>Thousands of levels, a Daily Puzzle, and Special stitch levels that reveal a picture as you play.</p>
+        <div class="row"><a class="btn" href="https://play.google.com/store/apps/details?id=com.rskylarkcove.owlgrove" target="_blank" rel="noopener">Get it on Google Play</a></div>
+        <p class="legal"><a href="noxpatch/privacy/">Privacy Policy</a><a href="noxpatch/terms/">Terms of Service</a><a href="noxpatch/delete-account/">Delete your account</a></p>
+      </div>
+      <div class="shots">
+        <img src="assets/img/nox-home.webp" width="560" height="1120" alt="The NoxPatch home screen under a full moon" loading="lazy">
+        <img src="assets/img/nox-play.webp" width="560" height="1120" alt="An 8 by 8 NoxPatch board with four owls placed" loading="lazy">
+      </div>
     </div>
-  </div>
-  <div class="card" style="display:flex;gap:18px;align-items:center">
-    <img src="evoca-monstrum/icon.png" alt="" width="84" height="84" style="border-radius:20px">
-    <div>
-      <h2 style="margin:0">Evoca Monstrum</h2>
-      <p style="margin:4px 0">Summon, battle and farm in the world of Terravell. Call monsters through the Rift, raise them on your homestead, and lead your squad through Adventure, the Arena and live PvP.</p>
-      <p class="muted" style="margin:0"><a href="evoca-monstrum/privacy/">Privacy Policy</a> · <a href="evoca-monstrum/terms/">Terms of Service</a> · <a href="evoca-monstrum/delete-account/">Delete your account</a></p>
+  </section>
+
+  <section class="game flap" id="flap-racers">
+    <svg class="scene" viewBox="0 0 1600 480" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <g fill="#fff"><ellipse cx="730" cy="86" rx="70" ry="17"/><ellipse cx="752" cy="70" rx="40" ry="20"/><ellipse cx="290" cy="150" rx="62" ry="15"/><ellipse cx="270" cy="136" rx="34" ry="17"/></g>
+      <path d="M0 330C200 280 340 380 560 350S900 400 1100 360s320-20 500-60v180H0z" fill="#9bd0a4"/>
+      <path d="M0 440c300-40 520 24 800 4s500-34 800 0v36H0z" fill="#4e9fd0"/>
+    </svg>
+    <div class="in pad">
+      <div>
+        <div class="name"><h2>Flap Racers</h2></div>
+        <p>Flap your wings and race up to 8 friends through an ever-changing canyon. Grab powers like Rockets, Ink and Ghost mode, survive storms and cyclones across 9 wild worlds, and climb the global Marathon rankings.</p>
+        <p><b>On Roblox, in open beta. Ages 16+.</b></p>
+        <div class="row"><a class="btn" href="https://www.roblox.com/games/127563801019016/Flap-Racers" target="_blank" rel="noopener">Play on Roblox</a></div>
+      </div>
+      <div class="art"><img src="flap-racers/icon.png" width="256" height="256" alt="Flap Racers: a Roblox character with golden-tipped wings"></div>
     </div>
-  </div>
-  <div class="card" style="display:flex;gap:18px;align-items:center">
-    <img src="flap-racers/icon.png" alt="" width="84" height="84" style="border-radius:20px">
-    <div>
-      <h2 style="margin:0">Flap Racers</h2>
-      <p style="margin:4px 0">Flap your wings and race through an ever-changing canyon! Race up to 8 friends, grab mystery powers like Rockets, Ink and Ghost mode, survive storms, cyclones and lightning across 9 wild worlds, and climb the global Marathon rankings.</p>
-      <p class="muted" style="margin:0 0 8px">A Roblox game · Open beta (ages 16+ on Roblox)</p>
-      <a class="btn" href="https://www.roblox.com/games/127563801019016/Flap-Racers" target="_blank" rel="noopener">Play on Roblox</a>
+  </section>
+
+  <section class="videos pad" id="videos">
+    <div class="head">
+      <div><h2>From our YouTube channel</h2><p>Gameplay, new releases and experiments.</p></div>
+      <a class="btn" href="https://www.youtube.com/@RSkylarkCove" target="_blank" rel="noopener">Visit the channel</a>
     </div>
-  </div>
-  <h2>Support</h2>
-  <p>Questions, bugs or ideas? Email <a href="mailto:rskylarkcove-support@googlegroups.com">rskylarkcove-support@googlegroups.com</a>.</p>
+    <!-- To add a video: copy one <figure>, change the video id in the link, the picture and the caption. -->
+    <div class="clips">
+      <figure class="clip"><a href="https://www.youtube.com/shorts/DpPuCuPpJ9Y" target="_blank" rel="noopener"><img src="assets/img/v-ttb-xmas.webp" alt="Play: Christmas in Tick Tock Blocks" loading="lazy"></a><figcaption>Christmas in Tick Tock Blocks</figcaption></figure>
+      <figure class="clip"><a href="https://www.youtube.com/shorts/54As80PJTsc" target="_blank" rel="noopener"><img src="assets/img/v-nox-xmas.webp" alt="Play: NoxPatch Christmas update" loading="lazy"></a><figcaption>NoxPatch Christmas update</figcaption></figure>
+      <figure class="clip"><a href="https://www.youtube.com/shorts/y_3a9_HcAGo" target="_blank" rel="noopener"><img src="assets/img/v-ttb.webp" alt="Play: Meet Tick Tock Blocks" loading="lazy"></a><figcaption>Meet Tick Tock Blocks</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="help pad" id="support">
+    <div>
+      <h2>Support</h2>
+      <p>Questions, bugs or ideas? In Tick Tock Blocks and NoxPatch, open Settings and choose Help &amp; Support, so your message arrives with the details we need to fix things.</p>
+      <p>You can also email us:<br><a class="mail" href="mailto:rskylarkcove-support@googlegroups.com">rskylarkcove-support@googlegroups.com</a></p>
+    </div>
+    <ul>
+      <li><img src="tick-tock-blocks/icon.png" alt=""><span><b>Tick Tock Blocks</b>Android</span><a href="mailto:rskylarkcove-support@googlegroups.com?subject=Tick%20Tock%20Blocks%20support">Email about it</a></li>
+      <li><img src="noxpatch/icon.png" alt=""><span><b>NoxPatch</b>Android</span><a href="mailto:rskylarkcove-support@googlegroups.com?subject=NoxPatch%20support">Email about it</a></li>
+      <li><img src="flap-racers/icon.png" alt=""><span><b>Flap Racers</b>Roblox</span><a href="mailto:rskylarkcove-support@googlegroups.com?subject=Flap%20Racers%20support">Email about it</a></li>
+    </ul>
+  </section>
 </main>
-<footer>© 2026 RSkylark Cove</footer>
+
+<footer class="foot pad"><span>© 2026 RSkylark Cove</span><a href="#games">Games</a><a href="#support">Support</a><a href="https://www.youtube.com/@RSkylarkCove" target="_blank" rel="noopener">YouTube</a><a href="https://play.google.com/store/apps/developer?id=RSkylark+Cove" target="_blank" rel="noopener">Google Play</a></footer>
+
+<script>
+// Videos play on the page. Nothing loads from YouTube until someone presses play.
+document.querySelectorAll('.clip a').forEach(function (a) {
+  a.addEventListener('click', function (e) {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + a.href.split('/').pop() + '?autoplay=1&playsinline=1&rel=0';
+    f.title = a.querySelector('img').alt.replace('Play: ', '');
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    a.replaceWith(f);
+    f.focus();
+  });
+});
+</script>
 </body>
 </html>
