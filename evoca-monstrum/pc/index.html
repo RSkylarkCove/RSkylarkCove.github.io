@@ -29,13 +29,13 @@
       <p id="msg" role="status"></p>
     </form>
     <div id="files" hidden>
-      <h2 id="title">Evoca Monstrum for Windows</h2>
+      <h2 id="title">Your download</h2>
       <p id="info"></p>
       <a id="get" class="get">Download</a>
       <p id="until"></p>
       <ol>
         <li>Right-click the downloaded file and choose <b>Extract All</b>.</li>
-        <li>Open <b>EvocaMonstrum</b> in the new folder. If Windows shows a blue warning, choose <b>More info</b>, then <b>Run anyway</b>.</li>
+        <li>Open the game in the new folder. If a blue warning appears, choose <b>More info</b>, then <b>Run anyway</b>.</li>
         <li>Sign in with the account you use on your phone. After this, the game updates itself.</li>
       </ol>
       <p>Please don't share this page or its password.</p>
@@ -52,7 +52,7 @@
   function show(d) {
     $("lock").hidden = true;
     $("files").hidden = false;
-    document.title = "Evoca Monstrum for Windows";
+    document.title = "Your download";
     $("info").textContent = (d.version ? "Version " + d.version + ", " : "") + Math.round(d.size / 1e6) + " MB";
     $("get").href = d.url;
     $("until").textContent = "This download works until " +

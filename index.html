@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>RSkylark Cove | Indie game studio</title>
-  <meta name="description" content="RSkylark Cove is a solo indie studio making games we want to play ourselves: Tick Tock Blocks, NoxPatch and Flap Racers.">
+  <meta name="description" content="RSkylark Cove is a solo indie studio making games we want to play ourselves: Tick Tock Blocks, NoxPatch, Flap Racers and, coming soon, Evoca Monstrum.">
   <meta name="theme-color" content="#13123a">
   <meta property="og:title" content="RSkylark Cove">
-  <meta property="og:description" content="We make the games we want to play: Tick Tock Blocks, NoxPatch and Flap Racers.">
+  <meta property="og:description" content="We make the games we want to play: Tick Tock Blocks, NoxPatch, Flap Racers and, coming soon, Evoca Monstrum.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://rskylarkcove.github.io/">
   <meta property="og:image" content="https://rskylarkcove.github.io/assets/img/share.jpg">
@@ -95,6 +95,21 @@
     </div>
   </section>
 
+  <section class="game evoca" id="evoca-monstrum">
+    <div class="in pad">
+      <div>
+        <p class="soon">Coming soon</p>
+        <h2><img src="assets/img/evoca-logo.webp" width="1100" height="143" alt="Evoca Monstrum" loading="lazy"></h2>
+        <div class="clip wide"><a href="https://www.youtube.com/watch?v=kKmJsCWkMmw" target="_blank" rel="noopener"><img src="assets/img/v-evoca.webp" width="1280" height="720" alt="Play: Evoca Monstrum trailer" loading="lazy"></a></div>
+      </div>
+      <div>
+        <p>Summon, battle and farm in the world of Terravell. Call monsters through the Rift, raise them on your homestead, and lead your squad through Adventure, the Arena and live PvP.</p>
+        <div class="row"><a class="btn" href="https://www.youtube.com/@RSkylarkCove" target="_blank" rel="noopener">Follow along on YouTube</a></div>
+        <p class="legal"><a href="evoca-monstrum/privacy/">Privacy Policy</a><a href="evoca-monstrum/terms/">Terms of Service</a><a href="evoca-monstrum/delete-account/">Delete your account</a></p>
+      </div>
+    </div>
+  </section>
+
   <section class="videos pad" id="videos">
     <div class="head">
       <div><h2>From our YouTube channel</h2><p>Gameplay, new releases and experiments.</p></div>
@@ -131,7 +146,7 @@ document.querySelectorAll('.clip a').forEach(function (a) {
     if (e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault();
     var f = document.createElement('iframe');
-    f.src = 'https://www.youtube-nocookie.com/embed/' + a.href.split('/').pop() + '?autoplay=1&playsinline=1&rel=0';
+    f.src = 'https://www.youtube-nocookie.com/embed/' + a.href.split(/[/=]/).pop() + '?autoplay=1&playsinline=1&rel=0';
     f.title = a.querySelector('img').alt.replace('Play: ', '');
     f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     f.referrerPolicy = 'strict-origin-when-cross-origin';
